@@ -1,0 +1,37 @@
+{
+  "run_name": "a_base_resnet_6ep",
+  "slurm_job_id": "20346",
+  "settings": {
+    "model": "base_resnet",
+    "backbone": "resnet34",
+    "use_batchnorm": true,
+    "loss": "kldiv_cc",
+    "scheduler": "cosine",
+    "early_stopping": true,
+    "epochs": 6,
+    "seed": 42,
+    "augment": true,
+    "preserve_aspect_ratio": true
+  },
+  "hyperparameters": {
+    "batch_size": 16,
+    "optimizer": "adam",
+    "lr": 0.001,
+    "encoder_lr_mult": 0.1,
+    "weight_decay": 0.0001,
+    "kldiv_weight": 1.0,
+    "cc_weight": 0.5,
+    "aux_weight": 1.0,
+    "early_stopping_patience": 4,
+    "early_stopping_min_delta": 0.0001
+  },
+  "training": {
+    "epochs_run": 6,
+    "best_epoch": 5,
+    "best_val_loss": 0.2550792760372162,
+    "stopped_early": false,
+    "stop_epoch": null,
+    "weights_path": "checkpoints/a_base_resnet_6ep_best.pt",
+    "train_seconds": 285.3
+  }
+}

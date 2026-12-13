@@ -1,0 +1,37 @@
+{
+  "run_name": "m_intermediate_fusion",
+  "slurm_job_id": "20333",
+  "settings": {
+    "model": "intermediate_fusion",
+    "backbone": "resnet34",
+    "use_batchnorm": true,
+    "loss": "kldiv_cc",
+    "scheduler": "cosine",
+    "early_stopping": true,
+    "epochs": 15,
+    "seed": 42,
+    "augment": true,
+    "preserve_aspect_ratio": true
+  },
+  "hyperparameters": {
+    "batch_size": 16,
+    "optimizer": "adam",
+    "lr": 0.001,
+    "encoder_lr_mult": 0.1,
+    "weight_decay": 0.0001,
+    "kldiv_weight": 1.0,
+    "cc_weight": 0.5,
+    "aux_weight": 1.0,
+    "early_stopping_patience": 4,
+    "early_stopping_min_delta": 0.0001
+  },
+  "training": {
+    "epochs_run": 13,
+    "best_epoch": 9,
+    "best_val_loss": 0.3567220013618469,
+    "stopped_early": true,
+    "stop_epoch": 13,
+    "weights_path": "checkpoints/m_intermediate_fusion_best.pt",
+    "train_seconds": 916.6
+  }
+}

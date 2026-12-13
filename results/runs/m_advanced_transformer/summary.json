@@ -1,0 +1,37 @@
+{
+  "run_name": "m_advanced_transformer",
+  "slurm_job_id": "20334",
+  "settings": {
+    "model": "advanced_transformer",
+    "backbone": "pvt_v2_b0",
+    "use_batchnorm": true,
+    "loss": "kldiv_cc",
+    "scheduler": "cosine",
+    "early_stopping": true,
+    "epochs": 15,
+    "seed": 42,
+    "augment": true,
+    "preserve_aspect_ratio": true
+  },
+  "hyperparameters": {
+    "batch_size": 16,
+    "optimizer": "adam",
+    "lr": 0.001,
+    "encoder_lr_mult": 0.1,
+    "weight_decay": 0.0001,
+    "kldiv_weight": 1.0,
+    "cc_weight": 0.5,
+    "aux_weight": 1.0,
+    "early_stopping_patience": 4,
+    "early_stopping_min_delta": 0.0001
+  },
+  "training": {
+    "epochs_run": 14,
+    "best_epoch": 10,
+    "best_val_loss": 0.35070433077812196,
+    "stopped_early": true,
+    "stop_epoch": 14,
+    "weights_path": "checkpoints/m_advanced_transformer_best.pt",
+    "train_seconds": 923.6
+  }
+}

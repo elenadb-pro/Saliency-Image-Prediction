@@ -1,0 +1,49 @@
+# Project configuration, loaded by src/utils.py -> load_config().
+# Paths are relative to the project root (the folder that contains src/, configs/ and data/).
+# The notebook can override the settings you change most often (model, loss, scheduler,
+# early stopping, epochs, seed) without editing this file; everything else lives here.
+
+seed: 42
+run_name: null              # null = built automatically (model, backbone, loss, batchnorm, seed).
+                            # Set a name to keep the results of runs that differ in something that
+                            # is not part of the automatic name (scheduler, epochs, ...).
+results_dir: "results"
+
+data:
+  salicon_root: "data/salicon"
+  mit1003_root: "data/mit1003"
+  img_size: 256
+  batch_size: 16            
+  num_workers: 2            
+  augment: true             # random horizontal flip (training set only)
+  preserve_aspect_ratio: true   # true: letterbox (pad to a square); false: squash to img_size x img_size
+
+model:
+  name: "base_resnet"       # unet | base_resnet | intermediate_fusion | advanced_transformer | vgg_dva
+  backbone: null            # null = the model's default: none (unet) | resnet34 | resnet34 | pvt_v2_b0 | vgg16
+  pretrained: true          # start the encoder from ImageNet weights (ignored by unet: always from scratch)
+  use_batchnorm: true       # BatchNorm in the decoder blocks; false = no BatchNorm (vgg_dva paper: false)
+  out_indices: null         # encoder stages fused by the fusion models; null = default
+                            # ([2, 3, 4] intermediate_fusion and vgg_dva, [1, 2, 3] advanced_transformer)
+
+train:
+  epochs: 15                
+  lr: 0.001
+  encoder_lr_mult: 0.1      # the pretrained encoder trains at lr * this; the decoder at lr
+  optimizer: "adam"
+  weight_decay: 0.0001
+
+  loss: "kldiv_cc"          # kldiv_cc | mse
+  kldiv_weight: 1.0         # kldiv_cc only
+  cc_weight: 0.5            # kldiv_cc only
+  aux_weight: 1.0           # fusion models only: weight of the auxiliary (per-branch) loss term
+
+  scheduler: "cosine"       # cosine | none
+  warmup_epochs: 1          # cosine only
+  min_lr_ratio: 0.01        # cosine only: final LR = lr * this
+
+  early_stopping: true      # true | false
+  early_stopping_patience: 4      # stop after this many epochs without improvement
+  early_stopping_min_delta: 0.0001   # smallest val-loss decrease that counts as improvement
+
+  checkpoint_dir: "checkpoints"   # best weights of each run: <run_name>_best.pt

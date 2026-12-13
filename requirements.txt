@@ -1,0 +1,14 @@
+torch==2.3.0
+torchvision==0.18.0
+# Pillow is only pulled in transitively by torchvision; pinned because src/data.py imports it directly.
+pillow==10.3.0
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.8.4
+pyyaml==6.0.1
+tqdm==4.66.2
+timm==1.0.3
+# timm downloads its pretrained weights through huggingface_hub. timm 1.0.3 cannot import
+# huggingface_hub >= 1.0 (it then reports the package as "not installed"), so keep it below 1.0.
+huggingface-hub==0.36.2
+safetensors==0.8.0
